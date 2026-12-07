@@ -1,0 +1,13 @@
+# Baita Delivery
+
+> Lanchonete somente delivery. Cardápio com combos, pastel grande, esfihas, pizza grande e o hambúrguer Big Baita. Pedidos são montados no site e enviados pelo WhatsApp (75) 99284-8035.
+
+## Cardápio
+- Big Baita (hambúrguer com cheddar e molho Big Mac): R$ 14,99
+- Pastel Grande: R$ 7,99
+- Pizza Grande: R$ 34,99; com borda recheada de cheddar ou catupiry: R$ 39,99
+- Combo Big Baita, Combo Habib, Combo Hot Dog e Esfihas: valor sob consulta
+
+## Links
+- [Cardápio e pedidos](https://baitadelivery.github.io/)
+- [Instagram](https://www.instagram.com/baitadelivery_/)

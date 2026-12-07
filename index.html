@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Baita Delivery | Cardápio e pedidos</title>
+<meta name="claude:search" content="Cardápio digital de delivery com pedido enviado pelo WhatsApp, para uma lanchonete que vende combos, pastel grande, esfihas, pizza grande e hambúrguer. A pessoa busca itens, escolhe opções como borda da pizza, monta o carrinho, preenche endereço e forma de pagamento e envia o pedido. Visual amarelo e vermelho com títulos condensados, parecido com um app de delivery.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cardápio do Baita Delivery: combos, pastel grande, esfihas, pizza grande e o hambúrguer Big Baita. Monte seu pedido e envie pelo WhatsApp. Somente delivery.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5c400">
+<meta property="og:title" content="Baita Delivery | Cardápio e pedidos">
+<meta property="og:description" content="Combos, pastel grande, esfihas, pizza e Big Baita. Peça pelo WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://baitadelivery.github.io/">
+<meta property="og:url" content="https://baitadelivery.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FastFoodRestaurant","name":"Baita Delivery","url":"https://baitadelivery.github.io/","servesCuisine":["Pastel","Esfiha","Pizza","Hambúrguer","Lanches"],"telephone":"+55 75 99284-8035","sameAs":["https://www.instagram.com/baitadelivery_/"],"hasMenu":{"@type":"Menu","hasMenuSection":[
+{"@type":"MenuSection","name":"Lanches","hasMenuItem":[{"@type":"MenuItem","name":"Big Baita","description":"Hambúrguer com cheddar e molho Big Mac","offers":{"@type":"Offer","price":"14.99","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Pastel Grande","description":"Crocante por fora, delicioso por dentro","offers":{"@type":"Offer","price":"7.99","priceCurrency":"BRL"}}]},
+{"@type":"MenuSection","name":"Pizzas","hasMenuItem":[{"@type":"MenuItem","name":"Pizza Grande","offers":{"@type":"Offer","price":"34.99","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Pizza Grande com borda recheada (cheddar ou catupiry)","offers":{"@type":"Offer","price":"39.99","priceCurrency":"BRL"}}]},
+{"@type":"MenuSection","name":"Combos","hasMenuItem":[{"@type":"MenuItem","name":"Combo Big Baita"},{"@type":"MenuItem","name":"Combo Habib"},{"@type":"MenuItem","name":"Combo Hot Dog"}]}]}}
+</script>
+<style>
+/* VOICE: barulhento e alegre como os posts da casa, mas arrumado como app de pedido.
+   IDEA: a caixa de delivery com a fita amarela e o selo vermelho de preço.
+   PICTURE: o próprio cardápio funcionando, com faixa amarela de raios e selo da marca no topo.
+   COLOUR and TYPE: amarelo da marca dominante, vermelho de apoio, marrom-tostado como tinta; Anton + Barlow.
+   LAYOUT: faixa amarela, busca e categorias fixas, prateleiras roláveis por categoria, barra de pedido embaixo. */
+:root{color-scheme:light dark;
+--y:oklch(0.87 0.175 95);--y2:oklch(0.80 0.17 85);--r:oklch(0.56 0.215 28);--r2:oklch(0.48 0.2 27);
+--bg:light-dark(oklch(0.975 0.018 92),oklch(0.17 0.02 40));--card:light-dark(oklch(0.995 0.006 95),oklch(0.235 0.022 40));
+--card2:light-dark(oklch(0.95 0.025 92),oklch(0.29 0.025 40));--ink:light-dark(oklch(0.23 0.035 40),oklch(0.95 0.02 90));
+--mut:light-dark(oklch(0.48 0.03 50),oklch(0.75 0.03 80));--line:light-dark(oklch(0.3 0.05 40 / .14),oklch(0.95 0.03 90 / .12));
+--onY:oklch(0.22 0.04 35);--rad:18px;--pad:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:132px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;background:var(--y);color:var(--onY);overflow:hidden;padding:28px 0 26px}
+.top svg.rays{position:absolute;right:0;top:0;width:min(46vw,560px);height:100%;pointer-events:none}
+@media(max-width:600px){.top svg.rays{display:none}.seal{width:84px!important;height:84px!important}.seal b{font-size:26px!important}.seal b small{font-size:12px!important}.brand{gap:14px!important}}
+.brand{position:relative;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.seal{width:112px;height:112px;flex:none;border-radius:50%;background:var(--y2);border:5px solid var(--onY);display:grid;place-items:center;box-shadow:0 0 0 5px var(--r);transform:rotate(-6deg)}
+.seal b{font-family:Anton,sans-serif;font-weight:400;color:var(--r);font-size:34px;line-height:.85;text-align:center;text-shadow:2px 2px 0 var(--onY)}
+.seal b small{display:block;font-size:15px;letter-spacing:.06em;color:var(--onY);text-shadow:none;margin-top:4px}
+.brand h1{font-size:clamp(34px,9vw,64px);color:var(--onY)}
+.tag{display:inline-block;margin-top:6px;background:var(--r);color:oklch(0.98 0.02 90);font-weight:800;padding:4px 12px;border-radius:999px;font-size:14px;transform:rotate(-1.5deg)}
+.info{position:relative;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-weight:600;font-size:15px}
+.info a{color:inherit;text-decoration:none;border-bottom:2px solid oklch(0.22 0.04 35 / .35)}
+.info a:hover{border-color:var(--r)}
+.info span{display:inline-flex;align-items:center;gap:6px}
+.info svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.ph{position:relative;margin:22px 0 8px;font:400 20px Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.promo{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 6px 8px 2px;scrollbar-width:none}
+.promo::-webkit-scrollbar{display:none}
+.tk{flex:0 0 min(80%,320px);scroll-snap-align:start;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:12px;background:oklch(0.985 0.02 95);color:var(--onY);border:2px solid var(--onY);border-radius:16px;padding:10px 14px 10px 10px;text-align:start;box-shadow:4px 4px 0 var(--onY);transition:transform .15s,box-shadow .15s}
+.tk:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--onY)}.tk:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--onY)}
+.tk .pic{height:72px;border-radius:10px}
+.tk b{display:block;font:400 20px/1.05 Anton,sans-serif;text-transform:uppercase}
+.tk small{display:block;font-size:13px;font-weight:600;opacity:.75;margin-top:2px}
+.st{display:inline-block;margin-top:8px;background:var(--r);color:oklch(0.98 0.02 90);font:400 24px/1 Anton,sans-serif;padding:5px 10px 4px;border-radius:8px;transform:rotate(-2deg);white-space:nowrap}
+.st sup{font-size:13px;vertical-align:top;margin-right:2px}
+</style>
+<header class="top">
+  <svg class="rays" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <g fill="var(--r)" opacity=".9">
+      <path d="M1180 20l-44 40 8 9 44-40z"/><path d="M1196 82l-58 8 2 12 58-8z"/><path d="M1120 6l-20 52 11 4 20-52z"/>
+      <path d="M30 270l50-30-6-10-50 30z"/><path d="M14 210l58 4 1-12-58-4z"/>
+    </g>
+    <circle cx="1060" cy="250" r="170" fill="var(--y2)" opacity=".55"/>
+  </svg>
+  <div class="wrap">
+    <div class="brand">
+      <div class="seal" aria-hidden="true"><b>BAITA<small>DELIVERY</small></b></div>
+      <div>
+        <h1>Baita Delivery</h1>
+        <span class="tag">Somente delivery</span>
+      </div>
+    </div>
+    <div class="info">
+      <span><svg viewBox="0 0 24 24"><path d="M3 17h2l2-5h7l3 5h2M7 12l2-5h4"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Pedido vai direto para o WhatsApp da loja</span>
+      <span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="https://wa.me/5575992848035" target="_blank" rel="noopener">(75) 99284-8035</a></span>
+      <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><a href="https://www.instagram.com/baitadelivery_/" target="_blank" rel="noopener">@baitadelivery_</a></span>
+    </div>
+    <p class="ph">Ofertas da casa</p>
+    <div class="promo" id="promo"></div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in oklch,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0 10px}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;height:48px}
+.search svg{width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:2;flex:none}
+.search input{border:0;background:none;outline:0;width:100%;font-size:16px;height:100%}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;height:38px;font-family:Anton,sans-serif;letter-spacing:.04em;font-size:14px;text-transform:uppercase;transition:background .2s,color .2s}
+@media(min-width:900px){.bar .wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:center}.chips{margin-top:0;mask-image:none}}
+.chip[aria-current=true]{background:var(--r);color:oklch(0.98 0.02 90);border-color:transparent}
+</style>
+<nav class="bar" aria-label="Categorias do cardápio">
+  <div class="wrap">
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Buscar no cardápio</span><input id="q" type="search" placeholder="Buscar (ex.: pizza, combo, esfiha)" autocomplete="off"></label>
+    <div class="chips" id="chips"></div>
+  </div>
+</nav>
+
+<style>
+main{padding:8px 0 24px}
+.cat{padding-top:30px}
+.cat-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.cat h2{font-size:clamp(30px,4.6vw,42px);text-transform:uppercase;color:var(--r);display:flex;align-items:baseline;gap:10px}
+.cat h2 span{font:600 14px Barlow,sans-serif;color:var(--mut);text-transform:none}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.arrows button:disabled{opacity:.35;cursor:default}
+.arrows[hidden]{display:none}
+.arrows svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4}
+.note{display:flex;gap:8px;align-items:flex-start;background:color-mix(in oklch,var(--y) light-dark(24%,12%),var(--card));border:1px solid color-mix(in oklch,var(--y2) 45%,transparent);border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px;margin-bottom:12px}
+.shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 10px;scrollbar-width:thin;mask-image:linear-gradient(90deg,#000 94%,transparent)}
+.card{position:relative;flex:0 0 clamp(230px,27%,290px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:var(--pad);display:flex;flex-direction:column;gap:6px;min-height:178px;--pad:12px;text-align:start;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in oklch,var(--r) 45%,transparent)}
+.pic{position:relative;height:118px;border-radius:calc(var(--rad) - var(--pad));background:radial-gradient(circle at 50% 70% in oklch,color-mix(in oklch,var(--y) 55%,var(--card)),color-mix(in oklch,var(--y) 22%,var(--card)));display:grid;place-items:center;overflow:hidden;margin-bottom:6px}
+.pic svg{width:78%;height:86%}.pic img{width:100%;height:100%;object-fit:cover}
+.card .badge{position:absolute;top:20px;left:20px;z-index:1}
+.card .tx{padding:0 4px 4px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:21px;text-transform:uppercase;color:var(--ink)}
+.card p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.4}
+.card .row{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-top:10px}
+.price{font-weight:800;font-size:18px;white-space:nowrap}
+.price small{display:block;font-weight:600;font-size:12.5px;color:var(--mut)}
+.ask{font-weight:700;font-size:13.5px;color:var(--r);background:color-mix(in oklch,var(--r) 12%,transparent);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.add{position:relative;width:44px;height:44px;flex:none;border:0;border-radius:calc(var(--rad) - var(--pad) + 8px);background:var(--y);color:var(--onY);display:grid;place-items:center}
+.add svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.6;fill:none}
+.add i{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:11px;background:var(--r);color:#fff;font:700 12px/22px Barlow;font-style:normal;padding:0 5px}
+.badge{align-self:flex-start;background:var(--r);color:oklch(0.98 0.02 90);font-weight:800;font-size:12px;border-radius:6px;padding:2px 8px}
+@media(min-width:900px){.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));overflow:visible;mask-image:none;scroll-snap-type:none}.card{flex:none}.arrows{display:none!important}}
+.empty{padding:48px 0;text-align:center;color:var(--mut);display:none}
+.demo{margin-top:26px;font-size:13px;color:var(--mut)}
+</style>
+<main class="wrap" id="menu" aria-live="polite"></main>
+<p class="wrap empty" id="empty">Nada encontrado. Tente outro nome.</p>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0 32px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a,footer button{color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+</style>
+<footer>
+  <div class="wrap">
+    <div>Baita Delivery · Somente delivery · WhatsApp (75) 99284-8035</div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap"><button type="button" data-legal="priv">Política de Privacidade</button><button type="button" data-legal="terms">Termos de Uso</button><a href="https://www.instagram.com/baitadelivery_/" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+</footer>
+
+<style>
+.cartbar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:30;width:min(700px,calc(100% - 24px));height:56px;border:0;border-radius:16px;background:var(--y);color:var(--onY);display:flex;align-items:center;gap:12px;padding:0 18px;font-weight:800;font-size:16px;box-shadow:0 10px 30px -12px oklch(0.3 0.1 40 / .5);transition:transform .3s,visibility .3s;visibility:hidden}
+.cartbar.on{transform:translate(-50%,0);visibility:visible}
+.cartbar .n{background:var(--onY);color:var(--y);border-radius:8px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px}
+.cartbar .t{margin-left:auto;white-space:nowrap}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-160%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;font-size:15px;transition:transform .3s,visibility .3s;visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+</style>
+<button class="cartbar" id="cartbar" type="button"><span class="n" id="cn">0</span>Ver pedido<span class="t" id="ct"></span></button>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:oklch(0.15 0.02 40 / .6);display:none;align-items:flex-end;justify-content:center;padding:12px}
+.ov.on{display:flex}
+@media(min-width:700px){.ov{align-items:center}}
+.sheet{width:min(720px,100%);max-height:min(88dvh,820px);background:var(--card);border-radius:22px;border-top:4px solid var(--y);display:flex;flex-direction:column;overflow:hidden;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.sh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px 10px}
+.sh h2{font-size:28px;text-transform:uppercase}
+.sh p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.x{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:20px;line-height:1}
+.sb{padding:6px 20px 16px;overflow-y:auto}
+.sf{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+.btn{height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card2);padding:0 18px;font-weight:800;font-size:16px;text-decoration:none;display:inline-grid;place-items:center;white-space:nowrap}
+.btn.pri{flex:1;background:var(--y);color:var(--onY);border-color:transparent}
+.btn.wa{flex:1;background:oklch(0.62 0.17 150);color:#fff;border-color:transparent}
+.fl{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.fl em{color:var(--r);font-style:normal}
+.in{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card2);padding:0 14px;font-size:16px}
+textarea.in{height:84px;padding:12px 14px;resize:vertical}
+.in.err{border-color:var(--r)}
+.hint{font-size:13px;color:var(--mut);margin-top:5px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:5px}
+.seg button{min-height:46px;border:0;border-radius:10px;background:none;font-weight:700;font-size:15px;line-height:1.2;padding:6px}
+.seg button small{display:block;font-weight:600;font-size:12.5px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--y);color:var(--onY)}
+.seg button[aria-pressed=true] small{color:inherit}
+.ol{display:grid;gap:8px}
+.ol button{display:flex;align-items:center;gap:12px;min-height:54px;border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:8px 14px;text-align:start;font-weight:700;font-size:15.5px}
+.ol button::before{content:"";width:20px;height:20px;flex:none;border-radius:50%;border:2px solid var(--mut)}
+.ol button[aria-checked=true]{border-color:var(--r);background:color-mix(in oklch,var(--y) 28%,var(--card))}
+.ol button[aria-checked=true]::before{border-color:var(--r);background:radial-gradient(circle in oklch,var(--r) 45%,transparent 50%)}
+.ol button span{margin-left:auto;font-weight:800;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line b{display:block}
+.line .d{font-size:13.5px;color:var(--mut)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;margin-top:6px}
+.qty button{width:40px;height:40px;border:0;background:none;font-size:20px;color:var(--r);font-weight:800}
+.qty span{min-width:24px;text-align:center;font-weight:700}
+.sum{display:flex;justify-content:space-between;gap:12px;text-align:end;padding:8px 0;color:var(--mut)}
+.sum.tot{color:var(--ink);font-weight:800;font-size:19px;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.chk{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:16px;font-size:15px}
+.chk input{width:22px;height:22px;margin:0;accent-color:var(--r);flex:none}
+.rev{white-space:pre-wrap;background:var(--card2);border-radius:14px;padding:14px;font-size:15px;line-height:1.5;border:1px solid var(--line)}
+.legal p{margin:0 0 10px;font-size:15px}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet">
+    <div class="sh"><div><h2 id="mt"></h2><p id="ms"></p></div><button class="x" type="button" id="mx" aria-label="Fechar">×</button></div>
+    <div class="sb" id="mb"></div>
+    <div class="sf" id="mf"></div>
+  </div>
+</div>
+
+<script>
+{
+/* ====== CONFIG: edite aqui ====== */
+const WA='5575992848035';
+const LOJA='Baita Delivery';
+const PAY=[['Pix',''],['Cartão','na entrega'],['Dinheiro','']];
+/* p:null = preço sob consulta (confirmar com a loja). opts = escolha que muda o preço. ask = campo de texto. */
+const MENU=[
+ {id:'combos',n:'Combos',note:'Combo completo: tudo numa caixa só, com molhos especiais.',items:[
+  {id:'cb-big',pic:'combo',n:'Combo Big Baita',d:'Mini burgers, salgados variados, pasteizinhos e molhos especiais.',p:null,tag:'Mais completo'},
+  {id:'cb-habib',pic:'esfiha',n:'Combo Habib',d:'Esfihas variadas, salgados e molhos especiais.',p:null},
+  {id:'cb-dog',pic:'hotdog',n:'Combo Hot Dog',d:'Hot dogs especiais com batata palha, salgados variados e molhos especiais.',p:null}]},
+ {id:'lanches',n:'Lanches',items:[
+  {id:'big-baita',pic:'burger',promo:1,n:'Big Baita',d:'Hambúrguer com cheddar derretido e molho Big Mac.',p:14.99,tag:'Destaque'},
+  {id:'pastel-g',pic:'pastel',promo:1,n:'Pastel Grande',d:'Crocante por fora, delicioso por dentro.',p:7.99,ask:['Sabor','Escreva o sabor que você quer']}]},
+ {id:'esfihas',n:'Esfihas',note:'As melhores esfihas da região. Informe sabores e quantidade, a loja confirma o valor.',items:[
+  {id:'esfiha',pic:'esfiha',n:'Esfihas',d:'Esfiha aberta de carne temperada com tomate e cebola.',p:null,ask:['Sabores e quantidade','Ex.: 6 de carne']}]},
+ {id:'pizzas',n:'Pizzas',items:[
+  {id:'pizza-g',pic:'pizza',promo:1,n:'Pizza Grande',d:'Sabor e qualidade em cada fatia. Opção de borda recheada com cheddar ou catupiry.',p:34.99,
+   opts:[['Sem borda recheada',34.99],['Borda recheada com cheddar',39.99],['Borda recheada com catupiry',39.99]],ask:['Sabor da pizza','Escreva o sabor que você quer']}]}
+];
+/* Foto real: adicione img:'fotos/pizza.webp' no item. Sem foto, usa a ilustração. */
+/* ================================= */
+const C={bun:'oklch(0.74 0.14 68)',crust:'oklch(0.8 0.13 78)',ink:'oklch(0.3 0.06 40)',meat:'oklch(0.42 0.09 40)',red:'oklch(0.58 0.2 30)',ch:'oklch(0.88 0.16 92)',kraft:'oklch(0.66 0.08 65)',gr:'oklch(0.6 0.14 140)'};
+const PIC={
+ burger:'<path d="M26 40a34 24 0 0 1 68 0z" fill="'+C.bun+'"/><g fill="oklch(0.97 0.02 90)"><ellipse cx="46" cy="27" rx="2.4" ry="1.4"/><ellipse cx="60" cy="22" rx="2.4" ry="1.4"/><ellipse cx="74" cy="28" rx="2.4" ry="1.4"/><ellipse cx="55" cy="32" rx="2.4" ry="1.4"/><ellipse cx="68" cy="34" rx="2.4" ry="1.4"/></g><path d="M22 42h76l-5 8-6-5-6 6-6-5-6 6-6-5-6 6-6-5-6 6-6-5-6 6-6-5z" fill="'+C.ch+'"/><rect x="24" y="46" width="72" height="13" rx="6.5" fill="'+C.meat+'"/><rect x="26" y="61" width="68" height="11" rx="5.5" fill="'+C.bun+'"/>',
+ pastel:'<path d="M14 60Q16 22 60 20Q104 22 106 60Z" fill="'+C.crust+'"/><path d="M14 60H106" stroke="'+C.bun+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 8"/><g fill="oklch(0.9 0.1 85)"><circle cx="44" cy="40" r="3"/><circle cx="62" cy="33" r="2.4"/><circle cx="78" cy="44" r="3.2"/><circle cx="54" cy="50" r="2"/><circle cx="88" cy="52" r="2"/></g>',
+ pizza:'<circle cx="60" cy="42" r="32" fill="'+C.crust+'"/><circle cx="60" cy="42" r="26" fill="'+C.ch+'"/><g fill="'+C.red+'"><circle cx="48" cy="32" r="5"/><circle cx="70" cy="30" r="4.5"/><circle cx="66" cy="52" r="5"/><circle cx="46" cy="52" r="4"/></g><g fill="'+C.gr+'"><circle cx="58" cy="42" r="2.6"/><circle cx="78" cy="42" r="2.6"/></g><path d="M60 16v52M34 42h52" stroke="'+C.bun+'" stroke-width="1.5" opacity=".5"/>',
+ esfiha:'<ellipse cx="60" cy="44" rx="40" ry="25" fill="'+C.crust+'"/><ellipse cx="60" cy="43" rx="31" ry="17" fill="'+C.meat+'"/><g fill="'+C.red+'"><circle cx="48" cy="40" r="2.6"/><circle cx="66" cy="36" r="2.4"/><circle cx="72" cy="48" r="2.6"/></g><g fill="oklch(0.95 0.03 90)"><circle cx="56" cy="48" r="2.2"/><circle cx="76" cy="40" r="2"/><circle cx="44" cy="47" r="1.8"/></g><circle cx="61" cy="42" r="2" fill="'+C.gr+'"/>',
+ hotdog:'<rect x="14" y="34" width="92" height="28" rx="14" fill="'+C.bun+'"/><rect x="10" y="38" width="100" height="14" rx="7" fill="'+C.red+'"/><path d="M22 40l6-6 4 7 5-8 5 8 5-7 5 7 5-8 5 8 5-7 5 7 5-8 4 8 6-6" stroke="'+C.ch+'" stroke-width="3" fill="none" stroke-linejoin="round"/>',
+ combo:'<g fill="'+C.crust+'"><circle cx="34" cy="34" r="10"/><circle cx="52" cy="30" r="11"/><path d="M62 38l10-20 10 20z"/><circle cx="90" cy="34" r="10"/></g><rect x="70" y="26" width="16" height="12" rx="3" fill="'+C.red+'"/><path d="M14 38h92l-9 32H23z" fill="'+C.kraft+'"/><path d="M14 38h92" stroke="'+C.ink+'" stroke-width="2" opacity=".3"/>'};
+const picHtml=i=>'<div class="pic" aria-hidden="true">'+(i.img?'<img src="'+esc(i.img)+'" alt="" loading="lazy">':'<svg viewBox="0 0 120 80">'+(PIC[i.pic]||PIC.combo)+'</svg>')+'</div>';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const all=MENU.flatMap(c=>c.items.map(i=>({...i,cat:c.id})));
+const find=id=>all.find(i=>i.id===id);
+let cart=[],step=0,form={nome:'',tel:'',rua:'',num:'',bairro:'',ref:'',pag:'Pix',troco:'',obs:'',lembrar:false};
+try{const s=JSON.parse(localStorage.getItem('baita_cli')||'null');if(s){Object.assign(form,s);form.lembrar=true}}catch(e){}
+
+const ic={plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>'};
+
+function priceHtml(i){
+  if(i.p==null)return '<span class="ask">Consultar valor</span>';
+  return '<span class="price">'+(i.opts?'<small>a partir de</small>':'')+brl(i.p)+'</span>';
+}
+function render(){
+  const q=$('#q').value.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+  let shown=0;
+  $('#menu').innerHTML=MENU.map(c=>{
+    const its=c.items.filter(i=>!q||norm(i.n+' '+i.d+' '+c.n).includes(q));
+    shown+=its.length;if(!its.length)return '';
+    return '<section class="cat" id="'+c.id+'" aria-labelledby="h-'+c.id+'"><div class="cat-h"><h2 id="h-'+c.id+'">'+esc(c.n)+'<span>'+its.length+(its.length>1?' itens':' item')+'</span></h2><div class="arrows"><button type="button" data-sc="'+c.id+'" data-d="-1" aria-label="Anterior">'+ic.l+'</button><button type="button" data-sc="'+c.id+'" data-d="1" aria-label="Próximo">'+ic.r+'</button></div></div>'+
+    (c.note?'<div class="note">'+esc(c.note)+'</div>':'')+
+    '<div class="shelf" id="s-'+c.id+'" tabindex="0">'+its.map(i=>{
+      const n=cart.filter(x=>x.id===i.id).reduce((a,x)=>a+x.qty,0);
+      return '<article class="card">'+(i.tag?'<span class="badge">'+esc(i.tag)+'</span>':'')+picHtml(i)+'<div class="tx"><h3>'+esc(i.n)+'</h3><p>'+esc(i.d)+'</p><div class="row">'+priceHtml(i)+'<button class="add" type="button" data-add="'+i.id+'" aria-label="Adicionar '+esc(i.n)+'">'+ic.plus+(n?'<i>'+n+'</i>':'')+'</button></div></div></article>'}).join('')+'</div></section>'}).join('')+
+    '<p class="demo">Modelo de demonstração com os itens publicados no Instagram. Itens “sob consulta” têm o valor confirmado pela loja no WhatsApp.</p>';
+  $('#empty').style.display=shown?'none':'block';
+  arrows();
+}
+function promo(){
+  $('#promo').innerHTML=all.filter(i=>i.promo).map(i=>{const v=i.p.toFixed(2).split('.');
+    return '<button class="tk" type="button" data-add="'+i.id+'">'+picHtml(i)+'<span><b>'+esc(i.n)+'</b>'+(i.opts?'<small>a partir de</small>':'<small>'+esc(i.d.split('.')[0])+'</small>')+'<span class="st"><sup>R$</sup>'+v[0]+','+v[1]+'</span></span></button>'}).join('');
+}
+function chips(){
+  $('#chips').innerHTML=MENU.map((c,k)=>'<button class="chip" type="button" data-go="'+c.id+'" aria-current="'+(k===0)+'">'+esc(c.n)+'</button>').join('');
+}
+function arrows(){
+  document.querySelectorAll('.shelf').forEach(s=>{
+    const id=s.id.slice(2),b=document.querySelectorAll('[data-sc="'+id+'"]');
+    const fits=s.scrollWidth<=s.clientWidth+4;
+    b[0].parentNode.hidden=fits;b[0].disabled=fits||s.scrollLeft<4;b[1].disabled=fits||s.scrollLeft+s.clientWidth>=s.scrollWidth-4;
+  });
+}
+const cartQty=()=>cart.reduce((a,x)=>a+x.qty,0);
+const cartSum=()=>cart.reduce((a,x)=>a+(x.unit||0)*x.qty,0);
+const hasAsk=()=>cart.some(x=>x.unit==null);
+function totalTxt(){const s=cartSum();return (s?brl(s):'')+(hasAsk()?(s?' + itens sob consulta':'Sob consulta'):'')}
+function bar(){
+  const n=cartQty();$('#cartbar').classList.toggle('on',n>0);$('#cn').textContent=n;$('#ct').textContent=totalTxt();
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+
+/* ===== modal ===== */
+let lastFocus;
+function open(t,s,body,foot){$('#mb').onclick=$('#mf').onclick=null;if(!$('#ov').classList.contains('on'))lastFocus=document.activeElement;$('#mt').textContent=t;$('#ms').textContent=s||'';$('#mb').innerHTML=body;$('#mf').innerHTML=foot;$('#ov').classList.add('on');document.body.style.overflow='hidden';$('#mb').scrollTop=0;setTimeout(()=>{const f=$('#mb input,#mb textarea,#mf .pri,#mf .wa');f&&f.focus()},50)}
+function close(){$('#ov').classList.remove('on');document.body.style.overflow='';lastFocus&&lastFocus.focus&&lastFocus.focus()}
+
+function itemModal(id){
+  const i=find(id);let opt=0,q=1;
+  let draw=()=>{
+    const unit=i.opts?i.opts[opt][1]:i.p;
+    open(i.n,i.d,
+      (i.opts?'<span class="fl" id="ol">Borda</span><div class="ol" role="radiogroup" aria-labelledby="ol">'+i.opts.map((o,k)=>'<button type="button" role="radio" data-o="'+k+'" aria-checked="'+(k===opt)+'">'+esc(o[0])+'<span>'+brl(o[1])+'</span></button>').join('')+'</div>':'')+
+      (i.ask?'<label class="fl" for="ia">'+esc(i.ask[0])+' <em>*</em></label><input class="in" id="ia" maxlength="80" placeholder="'+esc(i.ask[1])+'">':'')+
+      '<label class="fl" for="io">Observação do item</label><input class="in" id="io" maxlength="100" placeholder="Ex.: sem cebola">'+
+      '<span class="fl">Quantidade</span><div class="qty"><button type="button" id="qm" aria-label="Diminuir">−</button><span id="qv">'+q+'</span><button type="button" id="qp" aria-label="Aumentar">+</button></div>',
+      '<button class="btn" type="button" data-close>Voltar</button><button class="btn pri" type="button" id="iok">Adicionar · '+(unit==null?'sob consulta':brl(unit*q))+'</button>');
+  };
+  const keep=()=>({a:($('#ia')||{}).value||'',o:$('#io').value});
+  const restore=v=>{if($('#ia'))$('#ia').value=v.a;$('#io').value=v.o};
+  const onB=e=>{
+    const b=e.target.closest('button');if(!b)return;const v=keep();
+    if(b.dataset.o!==undefined){opt=+b.dataset.o}else if(b.id==='qm'){q=Math.max(1,q-1)}else if(b.id==='qp'){q=Math.min(30,q+1)}else return;
+    draw();restore(v);
+  };
+  const onF=e=>{
+    if(!e.target.closest('#iok'))return;
+    const v=keep();if(i.ask&&!v.a.trim()){$('#ia').classList.add('err');$('#ia').focus();toast('Preencha: '+i.ask[0]);return}
+    const det=[i.opts?i.opts[opt][0]:'',v.a.trim(),v.o.trim()?'obs: '+v.o.trim():''].filter(Boolean).join(' · ');
+    const unit=i.opts?i.opts[opt][1]:i.p,key=id+'|'+det,ex=cart.find(x=>x.key===key);
+    ex?ex.qty+=q:cart.push({key,id,name:i.n,unit,qty:q,det});
+    close();render();bar();toast(i.n+' adicionado');
+  };
+  const d0=draw;draw=()=>{d0();$('#mb').onclick=onB;$('#mf').onclick=onF};
+  draw();
+}
+function quickAdd(id){
+  const i=find(id);if(i.opts||i.ask)return itemModal(id);
+  const ex=cart.find(x=>x.key===id+'|');ex?ex.qty++:cart.push({key:id+'|',id,name:i.n,unit:i.p,qty:1,det:''});
+  render();bar();toast(i.n+' adicionado');
+}
+
+/* ===== checkout ===== */
+function cartModal(){
+  if(!cartQty())return close();
+  if(step===0){
+    open('Seu pedido',cartQty()+(cartQty()>1?' itens':' item'),
+      cart.map((x,k)=>'<div class="line"><div><b>'+esc(x.name)+'</b>'+(x.det?'<div class="d">'+esc(x.det)+'</div>':'')+'<div class="d">'+(x.unit==null?'Sob consulta':brl(x.unit)+' cada')+'</div><div class="qty"><button type="button" data-q="'+k+'" data-d="-1" aria-label="Diminuir">−</button><span>'+x.qty+'</span><button type="button" data-q="'+k+'" data-d="1" aria-label="Aumentar">+</button></div></div><b class="price">'+(x.unit==null?'a confirmar':brl(x.unit*x.qty))+'</b></div>').join('')+
+      '<div class="sum"><span>Subtotal</span><span>'+esc(totalTxt())+'</span></div><div class="sum"><span>Taxa de entrega</span><span>combinada no WhatsApp</span></div><div class="sum tot"><span>Total</span><span>'+(cartSum()?brl(cartSum())+' + taxa':'A confirmar')+'</span></div>'+(hasAsk()?'<div class="hint">Itens sob consulta: a loja confirma o valor no WhatsApp.</div>':''),
+      '<button class="btn" type="button" data-close>Continuar comprando</button><button class="btn pri" type="button" data-next>Avançar</button>');
+  }else if(step===1){
+    const v=k=>esc(form[k]||'');
+    open('Entrega e pagamento','Total: '+totalTxt()+' + taxa de entrega',
+      '<label class="fl" for="f-nome">Seu nome <em>*</em></label><input class="in" id="f-nome" data-f="nome" maxlength="60" autocomplete="name" value="'+v('nome')+'">'+
+      '<label class="fl" for="f-tel">Telefone / WhatsApp <em>*</em></label><input class="in" id="f-tel" data-f="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="(75) 99999-9999" value="'+v('tel')+'"><div class="hint">Só para o entregador falar com você, se precisar.</div>'+
+      '<div class="two"><div><label class="fl" for="f-rua">Rua <em>*</em></label><input class="in" id="f-rua" data-f="rua" maxlength="80" autocomplete="address-line1" value="'+v('rua')+'"></div><div><label class="fl" for="f-num">Número <em>*</em></label><input class="in" id="f-num" data-f="num" maxlength="10" placeholder="ou S/N" value="'+v('num')+'"></div></div>'+
+      '<label class="fl" for="f-bairro">Bairro / localidade <em>*</em></label><input class="in" id="f-bairro" data-f="bairro" maxlength="60" placeholder="Ex.: Centro" value="'+v('bairro')+'">'+
+      '<label class="fl" for="f-ref">Ponto de referência / complemento</label><input class="in" id="f-ref" data-f="ref" maxlength="100" placeholder="Ex.: casa azul, perto da praça" value="'+v('ref')+'">'+
+      '<span class="fl">Forma de pagamento</span><div class="seg" id="pay">'+PAY.map(p=>'<button type="button" data-p="'+esc(p[0])+'" aria-pressed="'+(form.pag===p[0])+'">'+esc(p[0])+(p[1]?'<small>'+esc(p[1])+'</small>':'')+'</button>').join('')+'</div>'+
+      '<div id="trocoBox" '+(form.pag==='Dinheiro'?'':'hidden')+'><label class="fl" for="f-troco">Troco para quanto?</label><input class="in" id="f-troco" data-f="troco" inputmode="decimal" maxlength="12" placeholder="Ex.: 50" value="'+v('troco')+'"></div>'+
+      '<div class="hint">O pagamento é combinado direto com a loja pelo WhatsApp.</div>'+
+      '<label class="fl" for="f-obs">Observações do pedido</label><textarea class="in" id="f-obs" data-f="obs" maxlength="300" placeholder="Algo que a gente precisa saber?">'+v('obs')+'</textarea>'+
+      '<label class="chk"><input type="checkbox" id="f-lem" '+(form.lembrar?'checked':'')+'><span>Lembrar meu nome e endereço neste aparelho<div class="hint">Deixe desmarcado se o celular for compartilhado.</div></span></label>',
+      '<button class="btn" type="button" data-back>Voltar</button><button class="btn pri" type="button" data-next>Revisar pedido</button>');
+  }else{
+    const msg=message();
+    open('Revise e envie','Confira tudo antes de mandar',
+      '<div class="rev" id="rev"></div><div class="hint" style="margin-top:10px">Ao tocar em enviar, o WhatsApp abre com a mensagem pronta. É só apertar enviar lá.</div>',
+      '<button class="btn" type="button" data-back>Voltar</button><a class="btn wa" id="send" target="_blank" rel="noopener">Enviar no WhatsApp</a>');
+    $('#rev').textContent=msg.replace(/\*/g,'');
+    $('#send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  }
+}
+function message(){
+  const L=['*Pedido '+LOJA+'*',''];
+  cart.forEach(x=>L.push(x.qty+'x '+x.name+(x.det?' ('+x.det+')':'')+' - '+(x.unit==null?'valor a confirmar':brl(x.unit*x.qty))));
+  L.push('','*Subtotal:* '+totalTxt(),'*Entrega:* taxa a combinar','',
+    '*Nome:* '+form.nome.trim(),'*Telefone:* '+form.tel.trim(),
+    '*Endereço:* '+form.rua.trim()+', '+form.num.trim()+' - '+form.bairro.trim(),
+    form.ref.trim()?'*Referência:* '+form.ref.trim():null,
+    '*Pagamento:* '+form.pag+(form.pag==='Dinheiro'&&form.troco.trim()?' (troco para R$ '+form.troco.trim()+')':''),
+    form.obs.trim()?'*Obs.:* '+form.obs.trim():null);
+  return L.filter(l=>l!==null).filter((l,k,a)=>l!==''||a[k-1]!=='').join('\n').trim();
+}
+function readForm(){
+  document.querySelectorAll('[data-f]').forEach(el=>form[el.dataset.f]=el.value);
+  const l=$('#f-lem');if(l)form.lembrar=l.checked;
+}
+function valid(){
+  const need=['nome','tel','rua','num','bairro'];let bad=null;
+  need.forEach(k=>{const el=$('#f-'+k),ok=k==='tel'?form.tel.replace(/\D/g,'').length>=10:form[k].trim().length>0;el.classList.toggle('err',!ok);if(!ok&&!bad)bad=el});
+  if(bad){bad.focus();toast('Preencha os campos obrigatórios');return false}
+  try{form.lembrar?localStorage.setItem('baita_cli',JSON.stringify({nome:form.nome,tel:form.tel,rua:form.rua,num:form.num,bairro:form.bairro,ref:form.ref})):localStorage.removeItem('baita_cli')}catch(e){}
+  return true;
+}
+const legal={
+ priv:['Política de Privacidade','<div class="legal"><p>Este cardápio não guarda seus dados em servidor. Nome, telefone e endereço servem só para montar a mensagem do pedido, que você mesmo envia pelo WhatsApp da loja.</p><p>Se você marcar “Lembrar meus dados”, eles ficam salvos apenas neste aparelho (armazenamento do navegador) e podem ser apagados desmarcando a opção.</p><p>Dúvidas: WhatsApp (75) 99284-8035.</p></div>'],
+ terms:['Termos de Uso','<div class="legal"><p>Os preços e itens podem mudar sem aviso. Itens marcados como “sob consulta” e a taxa de entrega são confirmados pela loja no WhatsApp antes do preparo.</p><p>O pedido só é considerado aceito depois da confirmação da loja. O pagamento é combinado diretamente com a loja.</p></div>']};
+
+/* ===== eventos ===== */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.add)return quickAdd(t.dataset.add);
+  if(t.dataset.go){document.getElementById(t.dataset.go)?.scrollIntoView({behavior:'smooth'});return}
+  if(t.dataset.sc){const s=$('#s-'+t.dataset.sc);s.scrollBy({left:+t.dataset.d*s.clientWidth*.85});return}
+  if(t.dataset.legal){const l=legal[t.dataset.legal];open(l[0],'',l[1],'<button class="btn pri" type="button" data-close>Entendi</button>');return}
+  if(t.id==='cartbar'){step=0;return cartModal()}
+  if(!$('#ov').contains(t))return;
+  if(t.dataset.close!==undefined||t.id==='mx')return close();
+  if(t.dataset.q!==undefined){const x=cart[+t.dataset.q];x.qty+= +t.dataset.d;if(x.qty<1)cart.splice(+t.dataset.q,1);render();bar();return cartModal()}
+  if(t.dataset.p){readForm();form.pag=t.dataset.p;document.querySelectorAll('#pay button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===form.pag));$('#trocoBox').hidden=form.pag!=='Dinheiro';return}
+  if(t.dataset.next!==undefined){if(step===1){readForm();if(!valid())return}step++;return cartModal()}
+  if(t.dataset.back!==undefined){if(step===1)readForm();step--;return cartModal()}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q')return render();
+  if(e.target.id==='f-tel'){let d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length>2?'('+d.slice(0,2)+') '+(d.length>7?d.slice(2,7)+'-'+d.slice(7):d.slice(2)):d}
+  if(e.target.classList.contains('err'))e.target.classList.remove('err');
+});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))close()});
+document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('shelf'))arrows()},true);
+const ro=new ResizeObserver(arrows);ro.observe(document.body);
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-current',c.dataset.go===en.target.id))}),{rootMargin:'-140px 0px -60% 0px'});
+const mo=new MutationObserver(()=>{io.disconnect();document.querySelectorAll('.cat').forEach(s=>io.observe(s))});mo.observe($('#menu'),{childList:true});
+chips();promo();render();bar();
+}
+</script>
+</body>
+</html>
